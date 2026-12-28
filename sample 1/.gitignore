@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*.local
+
+# Runtime database and local data
+*.db
+*.sqlite
+*.sqlite3
+storage/
+uploads/
+
+# Build and editor files
+dist/
+build/
+.DS_Store
+.vscode/
+.idea/
