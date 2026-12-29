@@ -18,11 +18,21 @@ function turn(card,n,status){const x=t(),box=card.querySelector('textarea'),res=
  if(res.status==='Completed')return ask(x.done);
  ask(res.status==='Requires Expert Review'?`${x.expert} ${res.issues.join('. ')}`:`${x.fix} ${res.issues.join('. ')}`)}
 let spoken='';
-const work0=work;work=function(){work0();const names=items();
+function checks(card,res){const i=(res.issues||[]).join(' ');const ok=[res.said&&res.said!=='unclear'&&res.said!=='conflict',card.querySelector('[alt^="Evidence"]')&&!/blurred|dark/.test(i),res.seen&&res.seen!=='unclear',!/Contradiction/.test(i)].filter(Boolean).length;return `${ok===4?'High':ok===3?'Medium':'Low'}: ${ok} of 4 checks passed`}
+// job details travel with the report in its supporting-document field
+function jobForm(){const first=m.querySelector('[data-i]');if(!first||m.querySelector('#job-form'))return;
+ const d=document.createElement('div');d.className='card';d.id='job-form';S.jobs||={};const v=S.jobs[S.id]||={};
+ d.innerHTML='<h3>Job details</h3>'+[['no','Job number'],['place','Location'],['notes','Job notes']].map(([k,l])=>`<input class="full" data-k="${k}" placeholder="${l}" aria-label="${l}">`).join('')+'<p aria-live="polite"></p>';
+ const p=d.querySelector('p'),inputs=[...d.querySelectorAll('input')];
+ const update=()=>{const miss=inputs.filter(i=>!(v[i.dataset.k]||'').trim()).map(i=>i.placeholder);p.textContent=miss.length?'Missing: '+miss.join(', '):'Job details complete.';
+  S.doc=inputs.map(i=>`${i.placeholder}: ${v[i.dataset.k]||'MISSING'}`).join('\n');save()};
+ inputs.forEach(i=>{i.value=v[i.dataset.k]||'';i.oninput=()=>{v[i.dataset.k]=i.value;update()}});
+ first.before(d);update()}
+const work0=work;work=function(){work0();jobForm();const names=items();
  m.querySelectorAll('[data-i]').forEach(card=>{const n=names[card.dataset.i],res=S.res[n],b=document.createElement('button'),p=document.createElement('p');
   b.textContent='Guide me';b.className='go';p.setAttribute('aria-live','polite');b.onclick=()=>turn(card,n,p);card.querySelector('h3').after(b,p);
   if(res){const row=(k,v,s)=>`<tr><td>${k}</td><td>${esc(v)}</td><td>${s}</td></tr>`;
-   card.insertAdjacentHTML('beforeend',`<table class="facts"><tr><th>Field</th><th>Value</th><th>Evidence</th></tr>${row('Observation',res.said||'unclear','Worker note')}${row('Photo result',res.seen||'unclear',res.judge==='AI'?'AI, from photo':'Worker choice')}${row('Confidence',res.confidence||'Not scored','Rules give no score')}${row('Unresolved',(res.issues||[]).join('; ')||'None','Validation rules')}</table>`);
+   card.insertAdjacentHTML('beforeend',`<table class="facts"><tr><th>Field</th><th>Value</th><th>Evidence</th></tr>${row('Observation',res.said||'unclear','Worker note')}${row('Photo result',res.seen||'unclear',res.judge==='AI'?'AI, from photo':'Worker choice')}${row('Confidence',res.confidence||checks(card,res),res.confidence?'AI':'Count of evidence checks, not a probability')}${row('Unresolved',(res.issues||[]).join('; ')||'None','Validation rules')}</table>`);
    const key=S.id+n+res.check+res.status;if(card.offsetParent&&key!==spoken){spoken=key;turn(card,n,p)}}})};
 let all=false;
 function focusHome(){const frame=m.querySelector('.frame');if(!frame||m.querySelector('#focus'))return;
