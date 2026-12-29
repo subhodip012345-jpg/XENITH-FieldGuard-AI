@@ -1,7 +1,7 @@
 # Evaluation: note-reading rules
 
 Rules: 14/18 correct. Baseline (fault if the text contains "leak"): 6/18.
-Average time per note: 0.037 ms. Model cost in demo mode: 0.
+Average time per note: 0.141 ms. Model cost in demo mode: 0.
 
 | Language | Note | Expected | Got | Result |
 |---|---|---|---|---|

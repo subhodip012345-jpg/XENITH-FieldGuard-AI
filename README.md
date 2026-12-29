@@ -73,6 +73,10 @@ docker run -p 8000:8000 -v fieldguard-data:/srv/storage fieldguard
 
 The live camera preview works on `localhost` or over HTTPS.
 
+## Challenge II focus
+
+The main journey is **Leakage documentation**, with a spoken guide, evidence table and expert review. Run `python tests/evaluate.py` and see `docs/EVALUATION.md` for results and failures.
+
 ## Tests
 
 ```bash
