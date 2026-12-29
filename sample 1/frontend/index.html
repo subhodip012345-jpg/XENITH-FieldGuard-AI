@@ -90,7 +90,7 @@ $('#lang').innerHTML=L.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('
 $('#lang').onchange=e=>{S.lang=e.target.value;e.target.blur();setLang()};
 [['home','home'],['rep','report']].forEach(([id,v])=>$('#'+id).onclick=()=>{S.view=v;save();show()});
 fetch('/api/status').then(r=>r.json()).then(r=>{ai=r.ai;setLang()});
-</script><script src="/portal.js"></script><script src="/upgrade.js"></script><script src="/mc.js"></script><script src="/pro.js"></script><script src="/capture.js"></script><script>
+</script><script src="/portal.js"></script><script src="/upgrade.js"></script><script src="/mc.js"></script><script src="/pro.js"></script><script src="/capture.js"></script><script src="/guide.js"></script><script>
 (()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,boot=$('#boot'),end=()=>boot.remove();
 boot.querySelectorAll('i').forEach((b,i)=>b.style.animationDelay=(.15+i*.18)+'s');boot.onclick=end;setTimeout(end,calm?300:3000);
 // soft slide between screens

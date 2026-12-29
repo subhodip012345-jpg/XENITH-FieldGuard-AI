@@ -37,6 +37,7 @@ class H(BaseHTTPRequestHandler):
         if self.path == "/theme.css": return self.send(open(os.path.join(ROOT, "theme.css"), "rb").read(), "text/css; charset=utf-8")
         if self.path == "/pro.js": return self.send(open(os.path.join(ROOT, "pro.js"), "rb").read(), "text/javascript; charset=utf-8")
         if self.path == "/capture.js": return self.send(open(os.path.join(ROOT, "capture.js"), "rb").read(), "text/javascript; charset=utf-8")
+        if self.path == "/guide.js": return self.send(open(os.path.join(ROOT, "guide.js"), "rb").read(), "text/javascript; charset=utf-8")
         if self.path == "/mc.css": return self.send(open(os.path.join(ROOT, "mc.css"), "rb").read(), "text/css; charset=utf-8")
         if self.path == "/mc.js": return self.send(open(os.path.join(ROOT, "mc.js"), "rb").read(), "text/javascript; charset=utf-8")
         if self.path == "/bg/scenes.json": return self.send(open(os.path.join(ROOT, "bg", "scenes.json"), "rb").read())

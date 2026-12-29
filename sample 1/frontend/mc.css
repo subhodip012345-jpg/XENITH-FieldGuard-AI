@@ -95,3 +95,4 @@ body.printing #print{display:block;font:11pt/1.45 "Noto Sans","Nirmala UI",FGTex
 #print .ph img{width:48%;max-height:75mm;object-fit:contain;margin:4px 1% 4px 0;break-inside:avoid}
 #print .dis{margin-top:18px;font-weight:700}#print .sig{margin-top:30px}
 }
+.facts{width:100%;border-collapse:collapse;margin-top:10px;font-size:.85rem}.facts td,.facts th{border:2px solid var(--line);padding:5px;text-align:left}
