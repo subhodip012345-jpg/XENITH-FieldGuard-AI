@@ -1,5 +1,5 @@
 import re
-FAULT = "damage damaged leak leaking crack broken fault rust burnt loose blocked ক্ষতি লিক ভাঙা क्षति लीक खराब टूटा".split()
+FAULT = "damage damaged leak leaking crack broken fault rust burnt loose blocked drip drips dripping seepage tapak टपक रिसाव ক্ষতি লিক ভাঙা क्षति लीक खराब टूटा".split()
 GOOD = "ok okay fine good clear intact normal done yes theek thik sahi bhalo ঠিক ভালো ठीक सही".split()
 NEG = "nothing never no not nei nai nahi nahin without নেই না नहीं".split()
 UNSURE = "maybe unsure pata shayad jani হয়তো शायद".split()
